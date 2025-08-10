@@ -1,0 +1,260 @@
+openapi: 3.0.0
+info:
+  title: Parking Management System API
+  version: 1.0.0
+  description: API for managing parking lots, users, spot booking, and admin controls
+
+paths:
+  /:
+    post:
+      summary: Login (Admin or User)
+      description: Authenticates admin or user and starts session
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '302':
+          description: Redirects to dashboard
+
+  /user-signup:
+    post:
+      summary: Register new user
+      description: Create a new user account with email, password, pincode, and address
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                pincode:
+                  type: string
+                address:
+                  type: string
+      responses:
+        '302':
+          description: Redirect to login page
+
+  /home:
+    get:
+      summary: Admin home page
+      description: View all parking lots (admin only)
+      responses:
+        '200':
+          description: HTML page with list of parking lots
+
+  /users:
+    get:
+      summary: View registered users
+      description: Admin can view all registered users
+      responses:
+        '200':
+          description: HTML page with user list
+
+  /search:
+    get:
+      summary: Search for parking lots
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Location, address or pincode
+      responses:
+        '200':
+          description: Render search results
+
+  /summary:
+    get:
+      summary: Admin summary dashboard
+      description: Shows spot overview and revenue chart
+      responses:
+        '200':
+          description: Renders chart and summary details
+
+  /admin-home-edit-{lot_id}:
+    post:
+      summary: Edit parking lot details
+      description: Update location, price, and number of spots
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                location:
+                  type: string
+                address:
+                  type: string
+                pincode:
+                  type: string
+                price:
+                  type: number
+                spots:
+                  type: integer
+      responses:
+        '302':
+          description: Redirect to admin home
+
+  /admin-home-new:
+    post:
+      summary: Create a new parking lot
+      description: Adds a new lot and creates spots
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                location:
+                  type: string
+                address:
+                  type: string
+                pincode:
+                  type: string
+                price:
+                  type: number
+                spots:
+                  type: integer
+      responses:
+        '302':
+          description: Redirect to admin home
+
+  /admin-delete_parking_lot-{lot_id}:
+    post:
+      summary: Delete parking lot
+      description: Deletes a parking lot and its associated spots
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '302':
+          description: Redirect to admin home
+
+  /admin-home-view-{lot_id}:
+    get:
+      summary: View spots in a lot
+      description: Shows details of spots in a specific parking lot
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Render list of spots
+
+  /admin-delete-spot-{spot_id}:
+    post:
+      summary: Delete a spot
+      description: Deletes a specific spot if it is available
+      parameters:
+        - in: path
+          name: spot_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '302':
+          description: Redirect to spot list
+
+  /user-home:
+    get:
+      summary: User dashboard
+      description: View available parking lots and recent bookings
+      responses:
+        '200':
+          description: Render user home page
+
+  /user-summary:
+    get:
+      summary: User booking summary
+      description: Chart of user booking durations
+      responses:
+        '200':
+          description: Render chart image of durations
+
+  /user-home-book:
+    get:
+      summary: Book a parking spot
+      description: Returns first available spot for a lot
+      parameters:
+        - in: query
+          name: lot_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Render booking form
+
+  /user-confirm_booking:
+    post:
+      summary: Confirm parking spot booking
+      description: Books a spot and marks it as occupied
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                spotid:
+                  type: integer
+                lotid:
+                  type: integer
+                userid:
+                  type: integer
+                vehicalnumber:
+                  type: string
+      responses:
+        '302':
+          description: Redirect to user home
+
+  /user-home-release:
+    get:
+      summary: Show release page
+      description: View duration and confirm release of spot
+      parameters:
+        - in: query
+          name: spot_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Render release form
+
+    post:
+      summary: Release a parking spot
+      description: Marks the spot as available and adds entry to history
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                spotid:
+                  type: integer
+      responses:
+        '200':
+          description: Release confirmation page

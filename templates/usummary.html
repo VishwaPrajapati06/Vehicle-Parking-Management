@@ -1,0 +1,27 @@
+{% extends 'user_base.html' %}
+
+{% block title %}
+Summary
+{% endblock title %}
+
+{% block content %}
+<br>
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">Summary on already used parking spots</span>
+    </div>
+</nav>
+<br>
+{% if user_chart %}
+<div class="container mt-4 text-center">
+    <img src="{{ url_for('static', filename=user_chart.replace('static/', '')) }}" alt="'User Parking Summary Chart"
+        class="img-fluid" style="max-height: 400px;">
+</div>
+{% else %}
+<div class="container mt-4 text-center">
+    <h4>No parking history found.</h4>
+</div>
+{% endif %}
+
+
+{% endblock content %}

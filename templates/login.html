@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block container %}
+<h2 class="text-center mb-4">User Login</h2>
+<form action="/" method="POST">
+    <div class="form-floating mb-3">
+        <input type="text" class="form-control" id="floatingInput" name="email" placeholder="username">
+        <label for="floatingInput">Registered Email Id</label>
+    </div>
+    <div class="form-floating">
+        <input type="password" class="form-control" id="floatingPassword"  name="password" placeholder="Password">
+        <label for="floatingPassword">Password</label>
+    </div>
+    <br>
+    <div class="d-grid mb-3">
+        <button type="submit" class="btn btn-dark">Login</button>
+
+    </div>
+    <p class="text-center">
+        <a href="{{ url_for('register')}}">Create Account?</a>
+    </p>
+</form>
+
+{% endblock container %}

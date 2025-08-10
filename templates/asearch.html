@@ -1,0 +1,53 @@
+{% extends 'admin_base.html' %}
+{% block title %}
+Search
+{% endblock title %}
+{% block content %}
+<br>
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">Search</span>
+    </div>
+</nav>
+<br>
+<form method="get" action="{{ url_for('search') }}" class="input-group mb-3 w-50">
+  <input 
+    type="text" 
+    name="search" 
+    class="form-control" 
+    placeholder="Search by location address or pincode"
+    value="{{ search_query }}" 
+    aria-label="Search input" 
+    aria-describedby="button-addon1">
+  <button class="btn btn-outline-primary" type="submit" id="button-addon1">Search</button>
+</form>
+{% if lots %}
+  <table class="table table-striped mt-4">
+    
+    <thead>
+      <tr>
+        <th>Location</th>
+        <th>Address</th>
+        <th>Pincode</th>
+        <th>Price</th>
+        <th>Total Spots</th>
+      </tr>
+    </thead>
+    {% for lot in lots %}
+    <tbody>
+      
+      <tr>
+        <td>{{ lot.location }}</td>
+        <td>{{ lot.address }}</td>
+        <td>{{ lot.pincode }}</td>
+        <td>{{ lot.price }}</td>
+        <td>{{ lot.spots }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% elif search_query %}
+  <p class="mt-4 text-danger">No users found for "<strong>{{ search_query }}</strong>".</p>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,78 @@
+{% extends 'user_base.html' %}
+
+{% block title %}
+Home
+{% endblock title %}
+
+{% block content %}
+<br>
+<ul class="nav justify-content-center border border-primary rounded p-2">
+    <li class="nav-item">
+        <span class="navbar-brand mb-0 h1 text-primary">
+            <h5>Recent Parking History</h5>
+        </span>
+    </li>
+</ul>
+<br>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Location</th>
+            <th scope="col">Vehical No.</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    {% for spot in recent_parkings %}
+    <tbody>
+        <tr>
+            <td>{{ spot.spot.id }}</td>
+            <td>{{ spot.spot.parking_lot.location }}</td>
+            <td>{{ spot.spot.vehical_no }}</td>
+            <td style="color: Green;">Active</td>
+            <td>
+                <a href="{{ url_for('user_release',spot_id=spot.spot.id)}}" class="btn btn-danger btn-sm">Release</a>
+            </td>
+        </tr>
+    </tbody>
+    {% endfor %}
+</table>
+
+<br>
+
+<ul class="nav justify-content-center border border-primary rounded p-2">
+    <li class="nav-item">
+        <span class="navbar-brand mb-0 h1 text-primary">
+            <h5>Available Parking Lots</h5>
+        </span>
+    </li>
+</ul>
+<br>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th scope="col">Lot name</th>
+            <th scope="col">Address</th>
+            <th scope="col">Pincode</th>
+            <th scope="col">Price</th>
+            <th scope="col">Availabile Spots</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    {% for lot in lots %}
+    <tbody>
+        <tr>
+            <td>{{ lot.location }}</td>
+            <td>{{ lot.address }}</td>
+            <td>{{ lot.pincode }}</td>
+            <td>{{ lot.price }}</td>
+            <td>{{ available_spots.get(lot.id,0) }}</td>
+            <td>
+                <a href="{{ url_for('user_book', lot_id=lot.id)}}" class="btn btn-primary btn-sm">Book</a>
+            </td>
+        </tr>
+    </tbody>
+    {% endfor %}
+</table>
+{% endblock content %}
